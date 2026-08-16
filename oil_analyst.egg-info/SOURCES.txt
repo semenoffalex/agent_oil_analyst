@@ -1,0 +1,16 @@
+pyproject.toml
+analyst/__init__.py
+analyst/config.py
+analyst/forecast.py
+analyst/ingest.py
+analyst/routes.py
+analyst/web.py
+oil_analyst.egg-info/PKG-INFO
+oil_analyst.egg-info/SOURCES.txt
+oil_analyst.egg-info/dependency_links.txt
+oil_analyst.egg-info/requires.txt
+oil_analyst.egg-info/top_level.txt
+tests/test_forecast.py
+tests/test_ingest.py
+tests/test_routes.py
+tests/test_web.py

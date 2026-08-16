@@ -1,0 +1,27 @@
+# Ingest: heading regexes per agency (ADR 0015).
+chunking:
+  max_tokens: 512
+  overlap_tokens: 50
+
+agencies:
+  opec:
+    match: opec|momr
+    heading_patterns:
+      - ^\d+(?:\.\d+)*\.?\s+[A-Z][A-Za-z0-9 ,&/()'-]{3,60}$
+      - ^[A-Z][A-Za-z0-9 ,&/()'-]{4,60}$
+      - ^(?:Executive Summary|Summary|Introduction|Outlook|Annex|Appendix|Table|Figure)[A-Za-z0-9 .:'-]*$
+  eia:
+    match: eia|steo
+    heading_patterns:
+      - ^\d+(?:\.\d+)*\.?\s+[A-Z][A-Za-z0-9 ,&/()'-]{3,60}$
+      - ^(?:Executive Summary|Summary|Introduction|Outlook|Annex|Appendix|Table|Figure|Methodology|Data)[A-Za-z0-9 .:'-]*$
+      - ^[A-Z][A-Za-z0-9 ,&/()'-]{4,60}$
+  cbr:
+    match: cbr|bulletin
+    heading_patterns:
+      - ^\d+(?:\.\d+)*\.?\s+[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё0-9 ,&/()'-]{3,60}$
+      - ^[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё0-9 ,&/()'-]{4,60}$
+  default:
+    heading_patterns:
+      - ^\d+(?:\.\d+)*\.?\s+[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё0-9 ,&/()'-]{3,60}$
+      - ^[A-ZА-ЯЁ][A-Za-zА-Яа-яЁё0-9 ,&/()'-]{4,60}$

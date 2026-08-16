@@ -1,0 +1,16 @@
+# Yellow-press denylist (ADR 0008).
+# Web hits whose domain is one of these (or a subdomain of one) are dropped before
+# they can enter the prompt or a citation. This is NOT an allowlist: a domain not
+# on this list can still enter the prompt.
+
+domains:
+  - kp.ru
+  - dailymail.co.uk
+  - dailymail.com
+  - superu.com
+  - prosto.ru
+  - 3dnews.ru
+  - news.ru
+  - tabloid.ru
+  - sputniknews.com
+  - tass.ru

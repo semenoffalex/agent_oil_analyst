@@ -1,0 +1,13 @@
+langgraph>=0.4
+langchain-openai>=0.3
+chainlit>=2.0
+chromadb>=0.5
+sentence-transformers>=3.0
+transformers>=4.40
+ddgs>=9.0
+yfinance>=0.2
+statsmodels>=0.14
+pypdf>=5.0
+pyyaml>=6.0
+pydantic>=2.0
+pandas>=2.0

@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: oil-analyst
+Version: 0.1.0
+Summary: Senior oil-and-gas market Analyst: LangGraph turn, Chainlit UI, e5+Chroma RAG, DuckDuckGo web, SARIMA/Holt-Winters forecasts.
+Requires-Python: >=3.11
+Requires-Dist: langgraph>=0.4
+Requires-Dist: langchain-openai>=0.3
+Requires-Dist: chainlit>=2.0
+Requires-Dist: chromadb>=0.5
+Requires-Dist: sentence-transformers>=3.0
+Requires-Dist: transformers>=4.40
+Requires-Dist: ddgs>=9.0
+Requires-Dist: yfinance>=0.2
+Requires-Dist: statsmodels>=0.14
+Requires-Dist: pypdf>=5.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: pydantic>=2.0
+Requires-Dist: pandas>=2.0

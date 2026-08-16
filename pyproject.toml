@@ -1,0 +1,45 @@
+[project]
+name = "oil-analyst"
+version = "0.1.0"
+description = "Senior oil-and-gas market Analyst: LangGraph turn, Chainlit UI, e5+Chroma RAG, DuckDuckGo web, SARIMA/Holt-Winters forecasts."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.4",
+    "langchain-openai>=0.3",
+    "chainlit>=2.0",
+    "chromadb>=0.5",
+    "sentence-transformers>=3.0",
+    "transformers>=4.40",
+    "ddgs>=9.0",
+    "yfinance>=0.2",
+    "statsmodels>=0.14",
+    "pypdf>=5.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "pandas>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+warn_unused_ignores = false
+disable_error_code = ["no-untyped-def", "no-any-return"]
+exclude = ["data/", "tests/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["analyst*"]
+exclude = ["tests*", "data*", "config*"]
