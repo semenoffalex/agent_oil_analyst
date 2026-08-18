@@ -6,6 +6,8 @@ services:
     env_file:
       - .env
     environment:
+      OPENROUTER_BASE_URL: https://openrouter.ai/api/v1
+      OPENROUTER_MODEL: deepseek/deepseek-chat
       DEEPSEEK_THINKING: "0"
       CHROMA_PATH: /app/data/chroma
       SAMPLES_PATH: /app/data/samples

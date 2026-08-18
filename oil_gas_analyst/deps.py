@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from oil_gas_analyst.denylist import load_denylist
 from oil_gas_analyst.forecast import run_forecast
 from oil_gas_analyst.ingest import load_ingest_config
-from oil_gas_analyst.llm import DeepSeekClassifier, DeepSeekComposer, DeepSeekDropper, make_chat
+from oil_gas_analyst.llm import Classifier, Composer, Dropper, make_chat
 from oil_gas_analyst.retrieve import ChromaRetriever, ensure_index, make_embedding_function
 from oil_gas_analyst.turn import AnalystDeps
 from oil_gas_analyst.web import DuckDuckGoWeb
@@ -25,9 +25,9 @@ class YFinanceForecast:
 
 
 def _require_key() -> str:
-    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("DEEPSEEK_API_KEY is missing. Copy .env.example to .env.")
+        raise RuntimeError("OPENROUTER_API_KEY is missing. Copy .env.example to .env.")
     return key
 
 
@@ -47,8 +47,8 @@ def build_deps(*, ingest_if_empty: bool = True) -> AnalystDeps:
     """
     llm = make_chat(
         api_key=_require_key(),
-        base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
-        model=os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-flash"),
+        base_url=os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+        model=os.environ.get("OPENROUTER_MODEL", "deepseek/deepseek-chat"),
     )
     persist = os.environ.get("CHROMA_PATH", str(ROOT / "data" / "chroma"))
     samples = Path(os.environ.get("SAMPLES_PATH", str(ROOT / "data" / "samples")))
@@ -63,12 +63,12 @@ def build_deps(*, ingest_if_empty: bool = True) -> AnalystDeps:
     if ingest_if_empty:
         ensure_index(retriever, samples_dir=samples, reports_dir=reports)
     return AnalystDeps(
-        classifier=DeepSeekClassifier(llm),
+        classifier=Classifier(llm),
         retriever=retriever,
-        dropper=DeepSeekDropper(llm),
+        dropper=Dropper(llm),
         web=DuckDuckGoWeb(),
         forecast=YFinanceForecast(),
-        composer=DeepSeekComposer(llm),
+        composer=Composer(llm),
         denied_domains=list(load_denylist()),
         retrieve_k=retrieve_k,
     )

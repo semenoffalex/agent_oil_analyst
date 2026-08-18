@@ -61,7 +61,7 @@ def make_chat(api_key: str, base_url: str, model: str) -> ChatOpenAI:
     )
 
 
-class DeepSeekClassifier:
+class Classifier:
     def __init__(self, llm: ChatOpenAI):
         # DeepSeek rejects json_schema / json_object response_format (HTTP 400).
         self._llm = llm.with_structured_output(CompetenceLabel, method="function_calling")
@@ -76,7 +76,7 @@ class DeepSeekClassifier:
         return out.label
 
 
-class DeepSeekDropper:
+class Dropper:
     def __init__(self, llm: ChatOpenAI):
         self._llm = llm.with_structured_output(KeepIndices, method="function_calling")
 
@@ -97,7 +97,7 @@ class DeepSeekDropper:
             return list(chunks)
 
 
-class DeepSeekComposer:
+class Composer:
     def __init__(self, llm: ChatOpenAI):
         self._llm = llm
 
